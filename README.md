@@ -29,6 +29,50 @@ node ./speech.mjs <API_TOKEN> --voices british   # find a voice_id
 node ./speech.mjs <API_TOKEN>                    # generate lines.json
 ```
 
+## MCP server
+
+useapi.net also runs a hosted [Model Context Protocol](https://modelcontextprotocol.io) server for MiniMax, so an AI assistant such as the Claude app, ChatGPT, Claude Code, Cursor or VS Code Copilot can use it on your MiniMax accounts. It has 38 tools: video from text, images or references with Hailuo 3.0, 2.3 and 02, Veo 3.1 and Seedance 2.0, video templates and the MiniMax agent; images; songs with MiniMax Music; text-to-speech, voice cloning and the voice list; uploads, your history and running jobs. Nothing to install or run locally.
+
+- Endpoint: `https://api.useapi.net/v1/minimax/mcp`
+- Transport: Streamable HTTP
+- Authorization: your useapi.net API token in the `Authorization: Bearer …` header, and an account connected with the [MiniMax setup](https://useapi.net/docs/start-here/setup-minimax?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api). The Claude app and ChatGPT sign in with OAuth instead.
+- Listed in the official MCP Registry as `net.useapi/minimax`
+
+Claude Code:
+
+```bash
+claude mcp add --transport http useapi-minimax https://api.useapi.net/v1/minimax/mcp --header "Authorization: Bearer YOUR_API_TOKEN"
+```
+
+Cursor, VS Code, Windsurf, the Claude app, ChatGPT and the full tool list: [MiniMax MCP server docs](https://useapi.net/docs/api-minimax-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api). useapi.net is a third-party API, not affiliated with MiniMax.
+
+## Use with Claude Code
+
+This repo is also a Claude Code plugin marketplace. The plugin adds the hosted MiniMax MCP server, and reads your token from the `USEAPI_TOKEN` environment variable, so set it before you start Claude Code:
+
+```bash
+export USEAPI_TOKEN=user:12345-...      # your useapi.net API token
+```
+
+Then, inside Claude Code:
+
+```
+/plugin marketplace add useapi/minimax-api
+/plugin install minimax@useapi-minimax
+```
+
+On Claude Code 2.1.275 or later, `/plugin install minimax --marketplace useapi/minimax-api` does both in one step. Run `/mcp` to check that `useapi-minimax` is connected.
+
+## Use with Gemini CLI
+
+This repo is also a Gemini CLI extension with the same MCP server:
+
+```bash
+gemini extensions install https://github.com/useapi/minimax-api
+```
+
+The install asks for your useapi.net API token and keeps it in the system keychain. Change it later with `gemini extensions config useapi-minimax`, and check the connection with `gemini mcp list`.
+
 ## Common questions
 
 <!-- Official API figures in these answers, verified 2026-10-18, re-read against useapi.net/docs/api-minimax-v1 2026-10-22: https://platform.minimax.io/docs/pricing/overview (MiniMax-H3 $0.08/s 768P, $0.13/s 2K, paid Music and Lyrics APIs closed to new users from 2026-08-20). -->
@@ -37,6 +81,7 @@ node ./speech.mjs <API_TOKEN>                    # generate lines.json
 - **Which video models can I use?** Through useapi.net, all of these, on your Hailuo AI subscription: `Hailuo-3.0` (768p or 2K, 4–15 seconds, native audio, start/end frames and image, video and audio references), `T2V-2.3` / `I2V-2.3` / `I2V-2.3-Fast`, `02` and the Hailuo 01 family, plus `Seedance-2.0` / `-Fast` / `-Mini` and `Veo-3.1` / `Veo-3.1-Fast`. Pass the name in the `model` field of [POST /videos/create](https://useapi.net/docs/api-minimax-v1/post-minimax-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api).
 - **Is there a MiniMax TTS API?** Yes, and through useapi.net speech-2.8-hd costs $33 per million characters on a MiniMax Audio Pro plan ($99/month), against $100 pay as you go on MiniMax's developer platform (as of October 2026). [POST /speech/create](https://useapi.net/docs/api-minimax-v1/post-minimax-speech-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) adds emotion and pause markup and word timings for captions, with more than 600 voices in 40 languages, and [voice cloning](https://useapi.net/docs/api-minimax-v1/post-minimax-speech-clone-voice?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) costs no credits. The [`speech/`](./speech) example batch-generates narration.
 - **Is there a MiniMax music API?** Yes, through useapi.net, while MiniMax's paid music and lyrics APIs have been closed to new users since August 20, 2026. [POST /music/create](https://useapi.net/docs/api-minimax-v1/post-minimax-music-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) makes full songs with vocals on Music-3.0 and Music-2.6 for about $0.01 a song on a MiniMax Audio Pro plan, against $0.15 pay as you go (as of October 2026), from your lyrics or lyrics the model writes.
+- **Is there a MiniMax MCP server?** Yes, through useapi.net: a hosted [MiniMax MCP server](https://useapi.net/docs/api-minimax-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) with 38 tools on your Hailuo AI and MiniMax Audio subscriptions, nothing to install, that also connects in the Claude app and ChatGPT. MiniMax's own [MiniMax-MCP](https://github.com/MiniMax-AI/MiniMax-MCP) has 8 tools, runs on your computer with a pay-as-you-go developer API key, and has no tools for songs, covers, Veo 3.1 or Seedance 2.0 videos, video templates or the agent (checked November 20, 2026), so those come only through useapi.net ([full comparison](https://useapi.net/docs/api-minimax-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#useapinet-vs-minimaxs-own-mcp-server)).
 - **Where do I get an API key?** Through useapi.net you need no MiniMax platform key and no pay-as-you-go balance: you call this API with our [API token](https://useapi.net/docs/start-here/setup-useapi?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) and connect your Hailuo AI account once through the [MiniMax setup](https://useapi.net/docs/start-here/setup-minimax?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api), which links it right in your browser, with no software to install.
 - **How much does it cost?** Through useapi.net, on Master billed yearly ($71.20/month for 10,500 credits), Hailuo 3.0 at 2K costs about $0.081 a second, against $0.13 on MiniMax's pay-as-you-go API (as of October 2026). [Hailuo AI subscriptions](https://hailuoai.video/subscribe) are Standard $10.50, Pro $38, Master $89 or Max $216 a month, up to 20% less yearly. Music and speech use a MiniMax Audio website subscription, such as Pro at $99 a month. See the [cost estimator](https://useapi.net/docs/api-minimax-v1?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api).
 - **How many accounts can I connect?** Through useapi.net, one [$15/month subscription](https://useapi.net/docs/subscription?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) covers every API and 3 MiniMax accounts, and each extra $10/month subscription adds 3 more. The [`video/`](./video) example load-balances a batch across every connected account with [GET /scheduler/available](https://useapi.net/docs/api-minimax-v1/get-minimax-scheduler-available?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api), so paid accounts keep running while free ones queue.

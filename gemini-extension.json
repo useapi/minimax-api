@@ -1,0 +1,22 @@
+{
+  "name": "useapi-minimax",
+  "version": "1.0.0",
+  "description": "Hosted MiniMax MCP server by useapi.net (38 tools): make Hailuo video, images, songs and speech, clone voices, use video templates and the MiniMax agent, on your own MiniMax (Hailuo AI and MiniMax Audio) accounts. Third-party paid service, not affiliated with MiniMax.",
+  "contextFileName": "GEMINI.md",
+  "settings": [
+    {
+      "name": "useapi.net API token",
+      "description": "Your useapi.net API token, from https://useapi.net/docs/start-here/setup-useapi",
+      "envVar": "USEAPI_TOKEN",
+      "sensitive": true
+    }
+  ],
+  "mcpServers": {
+    "useapi-minimax": {
+      "httpUrl": "https://api.useapi.net/v1/minimax/mcp",
+      "headers": {
+        "Authorization": "Bearer ${USEAPI_TOKEN}"
+      }
+    }
+  }
+}
