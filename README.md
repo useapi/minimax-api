@@ -31,6 +31,8 @@ node ./speech.mjs <API_TOKEN>                    # generate lines.json
 
 ## MCP server
 
+[![MiniMax MCP connector](https://glama.ai/mcp/connectors/net.useapi/minimax/badges/score.svg)](https://glama.ai/mcp/connectors/net.useapi/minimax)
+
 useapi.net also runs a hosted [Model Context Protocol](https://modelcontextprotocol.io) server for MiniMax, so an AI assistant such as the Claude app, ChatGPT, Claude Code, Cursor or VS Code Copilot can use it on your MiniMax accounts. It has 38 tools: video from text, images or references with Hailuo 3.0, 2.3 and 02, Veo 3.1 and Seedance 2.0, video templates and the MiniMax agent; images; songs with MiniMax Music; text-to-speech, voice cloning and the voice list; uploads, your history and running jobs. Nothing to install or run locally.
 
 - Endpoint: `https://api.useapi.net/v1/minimax/mcp`
