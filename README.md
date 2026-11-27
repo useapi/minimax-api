@@ -111,9 +111,13 @@ Music has its own endpoints too, [POST /music/create](https://useapi.net/docs/ap
 
 useapi.net 是第三方 API，与 MiniMax 及海螺 AI 无关联。
 
+海螺现在能用吗？查看[状态页面](https://useapi.net/status?api=minimax&utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api)。
+
 ## About useapi.net
 
 [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) is a third-party REST API for AI services. The MiniMax API runs on your [Hailuo AI subscription](https://hailuoai.video/subscribe) and your [MiniMax Audio subscription](https://www.minimax.io/audio/subscribe), so you spend their credits at website rates instead of metered developer-API pricing. See the models and pricing on the [MiniMax API overview](https://useapi.net/docs/api-minimax-v1?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api).
+
+Is MiniMax working right now? See the [status page](https://useapi.net/status?api=minimax&utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api).
 
 Visit our [Discord Server](https://discord.gg/w28uK3cnmF) or [Telegram Channel](https://t.me/use_api) for any support questions and concerns.
 
