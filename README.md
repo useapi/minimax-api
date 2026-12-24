@@ -159,7 +159,7 @@ Yes, through useapi.net it runs on the Hailuo AI subscription you already have. 
 
 ### How much does the MiniMax API cost?
 
-Through useapi.net, a second of Hailuo 3.0 at 2K costs $0.082 on Hailuo AI Max paid for a year. MiniMax's own platform charges $0.13 (as of December 2026). Each video uses the credits of your plan. The useapi.net [subscription](https://useapi.net/docs/subscription?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) is $15 a month on top. [Prices](https://useapi.net/prices?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#services=minimax) has every model on every plan.
+Through useapi.net, a second of Hailuo 3.0 at 2K costs $0.082 on Hailuo AI Max paid for a year. MiniMax's own platform charges $0.13 (as of December 2026). Each video uses the credits of your plan. The useapi.net [subscription](https://useapi.net/docs/subscription?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) is $15 a month on top. [Prices](https://useapi.net/prices?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#services=minimax) has every model on every plan. The [price calculator](https://useapi.net/prices?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#calculator) works out the cost of your own request.
 
 ### Is there a MiniMax text-to-speech (TTS) API?
 
