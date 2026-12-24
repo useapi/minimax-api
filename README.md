@@ -1,17 +1,91 @@
-# MiniMax Hailuo API examples: Hailuo 3.0 video and Speech-2.8 TTS (useapi.net)
+# Hailuo API and MiniMax API examples: Hailuo 3.0 video, Speech 2.8 and Music 3.0 (useapi.net)
 
-Runnable Node.js examples for the [MiniMax Hailuo API](https://useapi.net/docs/api-minimax-v1?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api): generate Hailuo 3.0 (MiniMax H3) and Hailuo 2.3, 02 and 01 video (plus Seedance 2.0, 2.0 Fast and 2.0 Mini, and Veo 3.1 and Veo 3.1 Fast hosted by MiniMax), Speech-2.8 text-to-speech with more than 600 voices and voice cloning, Music-3.0 and Music-2.6 songs, and images (Midjourney V7 and Niji 7, Nano Banana Pro and 2, GPT Image 2 and 1.5, Seedream 5.0 and 4.5, image-01). Video and images run through a REST API on your [Hailuo AI subscription](https://hailuoai.video/subscribe): Free, Standard $10.50, Pro $38, Master $89 or Max $216 a month. Songs and speech use the separate [MiniMax Audio subscription](https://www.minimax.io/audio/subscribe): Free, Starter $5, Creator $15, Standard $30 or Pro $99 a month (as of October 2026). Several accounts are load-balanced, with no developer-platform balance.
+Node.js examples for the [MiniMax Hailuo API](https://useapi.net/docs/api-minimax-v1?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api). They make Hailuo videos and MiniMax speech on your own subscriptions, and the same API makes images and songs. You need no key for MiniMax's developer platform and no prepaid balance. useapi.net is a third-party service, not affiliated with MiniMax.
 
-Each example reads a list of prompts from a JSON file, submits them through the useapi.net MiniMax API, polls each task until it is final, and downloads every result — so you can queue a batch and come back to the winners.
+Hailuo AI and MiniMax Audio are two separate subscriptions, and their credits are separate too. Take the one for what you make, or both:
+
+| You make | Subscription | What it costs a month (as of December 2026) |
+|---|---|---|
+| Videos and images | [Hailuo AI](https://hailuoai.video/subscribe) | Free, Standard $10.50, Pro $38, Master $89 or Max $216 |
+| Songs and speech | [MiniMax Audio](https://www.minimax.io/audio/subscribe) | Free, Starter $5, Creator $15, Standard $30 or Pro $99 |
+
+[![A red wooden boat on a pond at sunset, a frame of a Hailuo 3.0 Max video made with the MiniMax Hailuo API from a first and a last image](https://media.useapi.net/minimax/2026-12-22-video-tutorial/hailuo-3.0-max-first-last-frame-boat-turns-red-480p-poster.jpg)](https://useapi.net/docs/articles/minimax-bash?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api)
+
+*Hailuo 3.0 Max, made from a first and a last image through this API. [See the video and its request in the tutorial](https://useapi.net/docs/articles/minimax-bash?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api).*
+
+## New in December 2026
+
+- **December 23:** [Hailuo 3.0 Max](https://useapi.net/docs/api-minimax-v1/post-minimax-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#models) makes videos of 5 to 15 seconds with sound, from text, a first image, or a first and last image.
+- **December 23:** [GPT Image 2.5 Sunburst and Flare](https://useapi.net/docs/api-minimax-v1/post-minimax-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#models), in up to 4K with up to 16 reference images.
+- **December 23:** accounts show their plan, and [GET /features](https://useapi.net/docs/api-minimax-v1/get-minimax-features?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) reads it at once.
+- **December 22:** [video templates](https://useapi.net/docs/api-minimax-v1/post-minimax-videos-agent-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) that come with a list of suggested texts work again.
+
+## Models and features
+
+[Prices](https://useapi.net/prices?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#services=minimax) shows what each model costs on every plan. The [MiniMax API page](https://useapi.net/docs/api-minimax-v1?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#models) has all sizes, lengths and limits.
+
+### Video, on your Hailuo AI subscription
+
+All models run on one call, [POST /videos/create](https://useapi.net/docs/api-minimax-v1/post-minimax-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api). The Hailuo models work on a free account too, with the trial credits it gets once. Veo and Seedance need Hailuo AI Standard or higher.
+
+| Model | What it does |
+|---|---|
+| [Hailuo 3.0 Max (MiniMax H3 Max)](https://useapi.net/docs/api-minimax-v1/post-minimax-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#the-newest-models) `Hailuo-3.0-Max` | 5 to 15 seconds in 480p or 768p with sound, from text, a first image, or a first and last image |
+| [Hailuo 3.0 (MiniMax H3)](https://useapi.net/docs/api-minimax-v1/post-minimax-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#the-newest-models) `Hailuo-3.0` | 4 to 15 seconds in 768p or 2K with sound. Takes up to 9 [reference images, 3 videos and 3 sound clips](https://useapi.net/docs/api-minimax-v1/post-minimax-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#reference-files) |
+| [Seedance 2.0, 2.0 Fast and 2.0 Mini](https://useapi.net/docs/api-minimax-v1/post-minimax-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#the-newest-models) `Seedance-2.0`, `Seedance-2.0-Fast`, `Seedance-2.0-Mini` | 4 to 15 seconds, in up to 4K on Seedance 2.0 and 720p on the other two, with the same kinds of references |
+| [Veo 3.1 and Veo 3.1 Fast](https://useapi.net/docs/api-minimax-v1/post-minimax-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#models-with-options) `Veo-3.1`, `Veo-3.1-Fast` | 8 seconds with sound, in up to 4K on Veo 3.1 and 1080p on Fast |
+| [Veo 3.1 Subject Reference and Veo 3.1 Fast Subject Reference](https://useapi.net/docs/api-minimax-v1/post-minimax-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#models-with-options) `Veo-3.1-S2V`, `Veo-3.1-S2V-Fast` | Keeps the people or things from up to 14 images in the video |
+| [Hailuo 2.3 and 2.3 Fast](https://useapi.net/docs/api-minimax-v1/post-minimax-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#models-with-options) `T2V-2.3`, `I2V-2.3`, `I2V-2.3-Fast` | 6 or 10 seconds in 768p, or 6 seconds in 1080p |
+| [Hailuo 02](https://useapi.net/docs/api-minimax-v1/post-minimax-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#models-with-options) `02` | 512p to 1080p, with an end image if you like |
+| [Hailuo 01](https://useapi.net/docs/api-minimax-v1/post-minimax-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#the-older-models) family | Director for camera moves, Live for a photo that moves, Subject Reference for the same person in every video |
+| [Video templates](https://useapi.net/docs/api-minimax-v1/post-minimax-videos-agent-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) | Turns your text or photo into a finished video |
+| [MiniMax Agent](https://useapi.net/docs/api-minimax-v1/post-minimax-agent?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) | Makes videos, images, speech and music in one job from one prompt |
+
+### Images, on your Hailuo AI subscription
+
+All models run on [POST /images/create](https://useapi.net/docs/api-minimax-v1/post-minimax-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) and need Hailuo AI Standard or higher.
+
+| Model | What it does |
+|---|---|
+| [GPT Image 2.5 Sunburst and GPT Image 2.5 Flare](https://useapi.net/docs/api-minimax-v1/post-minimax-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#models) `gpt-image-2.5-sunburst`, `gpt-image-2.5-flare` | 1K to 4K, up to 16 reference images |
+| [MiniMax H3 Image and MiniMax H3 Image Highspeed](https://useapi.net/docs/articles/minimax-h3-image-api?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) `h3-image`, `h3-image-highspeed` | MiniMax's own image model, 1K to 4K, up to 16 reference images |
+| [Midjourney V7 and Niji 7](https://useapi.net/docs/api-minimax-v1/post-minimax-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#models) `midjourney-v7`, `midjourney-niji7` | 4 images per request, up to 14 reference images |
+| [Nano Banana Pro and Nano Banana 2](https://useapi.net/docs/api-minimax-v1/post-minimax-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#models) `nano-banana-pro`, `nano-banana-2` | Up to 4K, up to 14 reference images |
+| [GPT Image 2 and GPT Image 1.5](https://useapi.net/docs/api-minimax-v1/post-minimax-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#models) `gpt-image-2`, `gpt-image-1.5` | GPT Image 2 in up to 4K with up to 16 reference images |
+| [Seedream 5.0 and Seedream 4.5](https://useapi.net/docs/api-minimax-v1/post-minimax-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#models) `seedream-5.0`, `seedream-4.5` | Up to 3K on 5.0 and 4K on 4.5, up to 14 reference images |
+| [image-01](https://useapi.net/docs/api-minimax-v1/post-minimax-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#models) `image-01` | The cheapest one, with one character as a reference |
+
+### Speech and songs, on your MiniMax Audio subscription
+
+These run on every MiniMax Audio plan, the free one too.
+
+| Model or feature | What it does |
+|---|---|
+| [MiniMax Speech 2.8 HD and MiniMax Speech 2.8 Turbo](https://useapi.net/docs/api-minimax-v1/post-minimax-speech-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#models) `speech-2.8-hd`, `speech-2.8-turbo` | Text to speech in more than 600 voices, with [emotions, sounds and pauses](https://useapi.net/docs/api-minimax-v1/post-minimax-speech-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#emotions-sounds-and-pauses) and [word timings](https://useapi.net/docs/api-minimax-v1/post-minimax-speech-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#word-timings). HD takes up to 5,000 characters, Turbo 10,000 |
+| [Older speech models](https://useapi.net/docs/api-minimax-v1/post-minimax-speech-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#models) | MiniMax Speech 2.6 HD, MiniMax Speech 2.6 Turbo, MiniMax Speech 2.5 HD Preview, MiniMax Speech 2.5 Turbo Preview, and the 02 and 01 models |
+| [Voice cloning](https://useapi.net/docs/api-minimax-v1/post-minimax-speech-clone-voice?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) | Makes a voice from your recording, without credits |
+| [Speech in one call](https://useapi.net/docs/api-minimax-v1/post-minimax-speech-create-mp3?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) and [streaming](https://useapi.net/docs/api-minimax-v1/streaming-guide?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) | Gives you the MP3 right away, or the sound while it is made |
+| [MiniMax Music 3.0 and Music 2.6](https://useapi.net/docs/api-minimax-v1/post-minimax-music-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) `music-3.0`, `music-2.6` | Makes full songs with vocals |
+| [Covers](https://useapi.net/docs/api-minimax-v1/post-minimax-music-reference?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) | Sings a track you upload in a new style |
+
+## Examples
+
+Each example reads its prompts from a JSON file, sends them, waits for each result and downloads it.
 
 | Example | What it does | Tutorial |
 |---|---|---|
-| [`video/`](./video) | Batch-generate Hailuo 3.0, 2.3, 02 and 01 video (plus Seedance 2.0 and Veo 3.1 via MiniMax) from text and/or image prompts, any model selectable per prompt, load-balanced across every connected account | [How to Generate Hailuo 02 and 2.3 Video with curl: MiniMax Tutorial](https://useapi.net/docs/articles/minimax-bash?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) |
-| [`speech/`](./speech) | Batch-generate Speech 2.8 narration: pick from more than 600 voices or your cloned voices, steer emotion and pacing with inline markup, and download every MP3 | [How to Generate Text-to-Speech (TTS) Audio with the MiniMax (Hailuo) API](https://useapi.net/docs/articles/minimax-speech-bash?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) |
+| [`video/`](./video) | Makes a batch of videos from text or images with Hailuo 3.0, 2.3 or 02, Seedance 2.0 or Veo 3.1. You name the model for each prompt, and the batch runs on all your connected accounts | [How to Generate Hailuo 02 and 2.3 Video with curl: MiniMax Tutorial](https://useapi.net/docs/articles/minimax-bash?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) |
+| [`speech/`](./speech) | Makes a batch of narration MP3s with Speech 2.8, in one of the voices or your cloned one | [How to Generate Text-to-Speech (TTS) Audio with the MiniMax (Hailuo) API](https://useapi.net/docs/articles/minimax-speech-bash?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) |
+
+Music has no example here yet. The [ai-music-comparison](https://github.com/useapi/ai-music-comparison) repo makes songs with MiniMax Music 3.0 next to other services.
 
 ## Quick start
 
-You need [Node.js](https://nodejs.org) v21 or newer (no dependencies to install), a useapi.net [API token](https://useapi.net/docs/start-here/setup-useapi?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api), and a connected [MiniMax account](https://useapi.net/docs/start-here/setup-minimax?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) (one [$15/month subscription](https://useapi.net/docs/subscription?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) covers every useapi.net API):
+You need three things:
+
+- [Node.js](https://nodejs.org) v21 or newer. There is nothing else to install.
+- A useapi.net [API token](https://useapi.net/docs/start-here/setup-useapi?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api). One [$15/month subscription](https://useapi.net/docs/subscription?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) covers every useapi.net API and 3 MiniMax accounts. Each extra $10 a month adds 3 more.
+- A connected [MiniMax account](https://useapi.net/docs/start-here/setup-minimax?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api).
 
 ```bash
 git clone https://github.com/useapi/minimax-api.git
@@ -19,7 +93,7 @@ cd minimax-api/video
 node ./videos.mjs <API_TOKEN>
 ```
 
-`API_TOKEN` is your useapi.net token. The video script discovers your connected MiniMax accounts and load-balances the batch automatically — no per-account email argument is needed. Edit `videos.json` to queue your own prompts. Every supported parameter is documented on the [POST /videos/create](https://useapi.net/docs/api-minimax-v1/post-minimax-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) endpoint page.
+`API_TOKEN` is your useapi.net token. The script finds your connected accounts and shares the batch between them. Put your own prompts in `videos.json`. [POST /videos/create](https://useapi.net/docs/api-minimax-v1/post-minimax-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) explains every parameter.
 
 For speech instead of video:
 
@@ -33,7 +107,7 @@ node ./speech.mjs <API_TOKEN>                    # generate lines.json
 
 [![MiniMax MCP connector](https://glama.ai/mcp/connectors/net.useapi/minimax/badges/score.svg)](https://glama.ai/mcp/connectors/net.useapi/minimax)
 
-useapi.net also runs a hosted [Model Context Protocol](https://modelcontextprotocol.io) server for MiniMax, so an AI assistant such as the Claude app, ChatGPT, Claude Code, Cursor or VS Code Copilot can use it on your MiniMax accounts. It has 38 tools: video from text, images or references with Hailuo 3.0, 2.3 and 02, Veo 3.1 and Seedance 2.0, video templates and the MiniMax agent; images; songs with MiniMax Music; text-to-speech, voice cloning and the voice list; uploads, your history and running jobs. Nothing to install or run locally.
+useapi.net also runs a hosted [Model Context Protocol](https://modelcontextprotocol.io) server for MiniMax, so an AI assistant such as the Claude app, ChatGPT, Claude Code, Cursor or VS Code Copilot can use it on your MiniMax accounts. It has 38 tools: video from text, images or references with Hailuo 3.0, 3.0 Max, 2.3 and 02, Veo 3.1 and Seedance 2.0, video templates and the MiniMax agent; images; songs with MiniMax Music; text-to-speech, voice cloning and the voice list; uploads, your history and running jobs. Nothing to install or run locally.
 
 - Endpoint: `https://api.useapi.net/v1/minimax/mcp`
 - Transport: Streamable HTTP
@@ -77,51 +151,76 @@ The install asks for your useapi.net API token and keeps it in the system keycha
 
 ## Common questions
 
-<!-- Official API figures in these answers, verified 2026-10-18, re-read against useapi.net/docs/api-minimax-v1 2026-10-22: https://platform.minimax.io/docs/pricing/overview (MiniMax-H3 $0.08/s 768P, $0.13/s 2K, paid Music and Lyrics APIs closed to new users from 2026-08-20). -->
+<!-- Follows useapi.net/docs/api-minimax-v1 and /mcp (_includes/minimax/mcp-vs-official.md in the docs repo), read 2026-12-23. Official prices, as on the overview: https://platform.minimax.io/docs/pricing/overview (MiniMax H3 $0.08 a second at 768p and $0.13 at 2K, Speech 2.8 HD $0.10 for 1,000 characters, music $0.15 a song and closed to new users since 2026-08-20). The useapi.net subscription is never added into a comparison. -->
 
-- **Is there a Hailuo API?** Yes, through useapi.net: the MiniMax API runs on your Hailuo AI subscription, and MiniMax H3 (Hailuo 3.0) costs about $0.059 per second at 768p on the monthly Master plan, against $0.08 on MiniMax's pay-as-you-go [developer platform](https://platform.minimax.io/docs/pricing/overview) (as of October 2026). The same account also runs Hailuo 2.3 and 02, Veo 3.1 and Seedance 2.0 video, and images with Midjourney V7, Nano Banana Pro, GPT Image 2 and Seedream 5.0, none of which MiniMax's developer platform sells.
-- **Which video models can I use?** Through useapi.net, all of these, on your Hailuo AI subscription: `Hailuo-3.0` (768p or 2K, 4–15 seconds, native audio, start/end frames and image, video and audio references), `T2V-2.3` / `I2V-2.3` / `I2V-2.3-Fast`, `02` and the Hailuo 01 family, plus `Seedance-2.0` / `-Fast` / `-Mini` and `Veo-3.1` / `Veo-3.1-Fast`. Pass the name in the `model` field of [POST /videos/create](https://useapi.net/docs/api-minimax-v1/post-minimax-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api).
-- **Is there a MiniMax TTS API?** Yes, and through useapi.net speech-2.8-hd costs $33 per million characters on a MiniMax Audio Pro plan ($99/month), against $100 pay as you go on MiniMax's developer platform (as of October 2026). [POST /speech/create](https://useapi.net/docs/api-minimax-v1/post-minimax-speech-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) adds emotion and pause markup and word timings for captions, with more than 600 voices in 40 languages, and [voice cloning](https://useapi.net/docs/api-minimax-v1/post-minimax-speech-clone-voice?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) costs no credits. The [`speech/`](./speech) example batch-generates narration.
-- **Is there a MiniMax music API?** Yes, through useapi.net, while MiniMax's paid music and lyrics APIs have been closed to new users since August 20, 2026. [POST /music/create](https://useapi.net/docs/api-minimax-v1/post-minimax-music-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) makes full songs with vocals on Music-3.0 and Music-2.6 for about $0.01 a song on a MiniMax Audio Pro plan, against $0.15 pay as you go (as of October 2026), from your lyrics or lyrics the model writes.
-- **Is there a MiniMax MCP server?** Yes, through useapi.net: a hosted [MiniMax MCP server](https://useapi.net/docs/api-minimax-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) with 38 tools on your Hailuo AI and MiniMax Audio subscriptions, nothing to install, that also connects in the Claude app and ChatGPT. MiniMax's own [MiniMax-MCP](https://github.com/MiniMax-AI/MiniMax-MCP) has 8 tools, runs on your computer with a pay-as-you-go developer API key, and has no tools for songs, covers, Veo 3.1 or Seedance 2.0 videos, video templates or the agent (checked November 20, 2026), so those come only through useapi.net ([full comparison](https://useapi.net/docs/api-minimax-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#useapinet-vs-minimaxs-own-mcp-server)).
-- **Where do I get an API key?** Through useapi.net you need no MiniMax platform key and no pay-as-you-go balance: you call this API with our [API token](https://useapi.net/docs/start-here/setup-useapi?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) and connect your Hailuo AI account once through the [MiniMax setup](https://useapi.net/docs/start-here/setup-minimax?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api), which links it right in your browser, with no software to install.
-- **How much does it cost?** Through useapi.net, on Master billed yearly ($71.20/month for 10,500 credits), Hailuo 3.0 at 2K costs about $0.081 a second, against $0.13 on MiniMax's pay-as-you-go API (as of October 2026). [Hailuo AI subscriptions](https://hailuoai.video/subscribe) are Standard $10.50, Pro $38, Master $89 or Max $216 a month, up to 20% less yearly. Music and speech use a MiniMax Audio website subscription, such as Pro at $99 a month. See the [cost estimator](https://useapi.net/docs/api-minimax-v1?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api).
-- **How many accounts can I connect?** Through useapi.net, one [$15/month subscription](https://useapi.net/docs/subscription?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) covers every API and 3 MiniMax accounts, and each extra $10/month subscription adds 3 more. The [`video/`](./video) example load-balances a batch across every connected account with [GET /scheduler/available](https://useapi.net/docs/api-minimax-v1/get-minimax-scheduler-available?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api), so paid accounts keep running while free ones queue.
-- More answers: [MiniMax (Hailuo) API questions](https://useapi.net/docs/articles/minimax-bash?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#frequently-asked-questions).
+### Is there a Hailuo API?
 
-## Tutorials
+Yes, through useapi.net it runs on the Hailuo AI subscription you already have. A second of Hailuo 3.0 (MiniMax H3) video at 768p costs $0.056 on Hailuo AI Max, and $0.08 on MiniMax's own [developer platform](https://platform.minimax.io/docs/pricing/overview) (as of December 2026). The same plan also makes Veo and Seedance videos and Midjourney, Nano Banana and GPT Image images, which that platform doesn't sell.
 
-- [How to Generate Hailuo 02 and 2.3 Video with curl: MiniMax Tutorial](https://useapi.net/docs/articles/minimax-bash?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api): batch-generate Hailuo 01, 02 and 2.3 video, plus Veo 3.1 and Seedance 2.0 hosted by MiniMax, with a complete Node.js example.
-- [How to Generate Text-to-Speech (TTS) Audio with the MiniMax (Hailuo) API](https://useapi.net/docs/articles/minimax-speech-bash?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api): Speech 2.8 end to end: picking a voice, emotion and pause markup, word timings for captions, voice cloning, streaming, and what it costs.
+### How much does the MiniMax API cost?
+
+Through useapi.net, a second of Hailuo 3.0 at 2K costs $0.082 on Hailuo AI Max paid for a year. MiniMax's own platform charges $0.13 (as of December 2026). Each video uses the credits of your plan. The useapi.net [subscription](https://useapi.net/docs/subscription?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) is $15 a month on top. [Prices](https://useapi.net/prices?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#services=minimax) has every model on every plan.
+
+### Is there a MiniMax text-to-speech (TTS) API?
+
+Yes, and through useapi.net 1,000 characters with Speech 2.8 HD cost $0.033 on a MiniMax Audio Pro plan ($99 a month). MiniMax's own platform charges $0.10 (as of December 2026). You choose from more than 600 voices, and [cloning your own](https://useapi.net/docs/api-minimax-v1/post-minimax-speech-clone-voice?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) costs no credits. The [`speech/`](./speech) example makes a batch of recordings.
+
+### Is there a MiniMax music API?
+
+Yes, through useapi.net it is open to everyone. MiniMax's own music API has been closed to new users since August 20, 2026. [POST /music/create](https://useapi.net/docs/api-minimax-v1/post-minimax-music-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) makes a full song with Music 3.0 for $0.010 on MiniMax Audio Pro. MiniMax charges the customers it still has $0.15 a song (as of December 2026).
+
+### Do I need a MiniMax API key?
+
+Through useapi.net, no. You use a useapi.net [API token](https://useapi.net/docs/start-here/setup-useapi?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) and connect your Hailuo AI account with [Setup MiniMax](https://useapi.net/docs/start-here/setup-minimax?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api). That works in your browser, with nothing to install and no balance to pay in first.
+
+### Is there a MiniMax MCP server?
+
+Yes, through useapi.net: a hosted [MiniMax MCP server](https://useapi.net/docs/api-minimax-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) with 38 tools for your Hailuo AI and MiniMax Audio plans, with nothing to install. MiniMax's own [MiniMax-MCP](https://github.com/MiniMax-AI/MiniMax-MCP) needs a developer API key and you run it yourself. It has no songs, covers, Veo 3.1 or Seedance 2.0 videos, templates or agent ([comparison](https://useapi.net/docs/api-minimax-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#useapinet-vs-minimaxs-own-mcp-server)).
+
+More answers: [MiniMax API questions](https://useapi.net/docs/api-minimax-v1?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#questions) and the [questions of the video tutorial](https://useapi.net/docs/articles/minimax-bash?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#frequently-asked-questions).
+
+## Tutorials and videos
+
+- [How to Generate Images with the MiniMax H3 Image API](https://useapi.net/docs/articles/minimax-h3-image-api?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api)
+- [How to Generate Hailuo 02 and 2.3 Video with curl: MiniMax Tutorial](https://useapi.net/docs/articles/minimax-bash?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api): also has Hailuo 3.0 Max, Veo 3.1 and a complete Node.js example
+- [How to Generate Text-to-Speech (TTS) Audio with the MiniMax (Hailuo) API](https://useapi.net/docs/articles/minimax-speech-bash?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api): voices, emotions, word timings, voice cloning and streaming
+- [Sora 2 API Alternatives Compared, With Code: Seedance 2.5, Omni Flash, MiniMax H3, Kling v3](https://useapi.net/docs/articles/sora-2-api-alternatives?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api)
 - [Seedance 2.0 and 2.5 API Pricing: Every Route, Compared](https://useapi.net/docs/articles/seedance-2-api-pricing?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api)
 - [Suno API Alternative: ACE Music, Mureka, Lyria 3.5, TemPolor and MiniMax](https://useapi.net/docs/articles/suno-api-alternative?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api)
 - [Five AI Music APIs on the Same Six Briefs: ACE Music v1, TemPolor v4.8, MiniMax Music-3.0, Lyria 3.5 and Mureka V9.5](https://useapi.net/docs/articles/ai-music-flagships-compared?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api)
+- [AI Music APIs Compared: Mureka vs MiniMax vs ElevenLabs vs Lyria 3 Pro](https://useapi.net/docs/articles/ai-music-api-comparison?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api)
+- YouTube: [The Lady, MiniMax I2V 2.3](https://youtube.com/shorts/pc9WNBGRBg8) and [Cupcake is no good, Hailuo 02](https://youtube.com/shorts/38I2M0EbqSg)
 
-Music has its own endpoints too, [POST /music/create](https://useapi.net/docs/api-minimax-v1/post-minimax-music-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api), but is not scripted in this repo yet. The [ai-music-comparison](https://github.com/useapi/ai-music-comparison) repo calls MiniMax Music-3.0 next to TemPolor, Lyria 3.5 and Mureka V9.5.
+More example repos: [seedance-2-api](https://github.com/useapi/seedance-2-api), [sora-2-alternatives](https://github.com/useapi/sora-2-alternatives) and [runway-api](https://github.com/useapi/runway-api).
 
 ## 中文说明
 
-这是 [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) 托管的海螺 API（MiniMax Hailuo API）示例代码（Node.js）。通过 REST API 调用 **海螺 3.0（Hailuo 3.0 / MiniMax H3）** 和 **Hailuo 2.3 / 02 / 01** 视频（以及 MiniMax 上的 **Seedance 2.0** 和 **Veo 3.1**），**Speech-2.8** 语音合成（超过 600 种音色、声音克隆），**Music-3.0** 歌曲和图片生成。
+这是 [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) 的海螺 API（MiniMax Hailuo API）示例代码（Node.js）。示例代码用你自己的订阅生成海螺视频和 MiniMax 语音，同一个 API 还能生成图片和歌曲。无需 MiniMax 开发者平台的 API Key，也无需预存余额。useapi.net 是第三方服务，与 MiniMax 及海螺 AI 无关联。
 
-- 使用你的海螺 AI 网站订阅（Hailuo AI subscription）积分，无需 MiniMax 开发者平台的 API Key。多个账号自动负载均衡。
-- 价格：生成消耗你海螺 AI 订阅的积分，useapi.net 不按生成次数另收费。以 Master 套餐（每月 89 美元）计，海螺 3.0 768P 约每秒 0.059 美元、2K 约每秒 0.102 美元，MiniMax 官方 [按量付费 API](https://platform.minimax.io/docs/pricing/overview) 为每秒 0.08 和 0.13 美元（截至 2026 年 10 月）。
-- 音乐：MiniMax 官方付费音乐与歌词 API 自 2026 年 8 月 20 日起不再向新用户开放，通过 useapi.net 可使用你的 MiniMax Audio 网站订阅生成歌曲。
+海螺 AI 和 MiniMax Audio 是两个独立的订阅，积分也不通用（价格截至 2026 年 12 月）：
 
-主要示例：[`video/`](./video)（批量生成视频，可按提示词选择模型）和 [`speech/`](./speech)（批量生成语音旁白）。快速开始见上方 [Quick start](#quick-start)。教程：[How to Generate Hailuo 02 and 2.3 Video with curl: MiniMax Tutorial](https://useapi.net/docs/articles/minimax-bash?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api)。完整文档：[MiniMax API](https://useapi.net/docs/api-minimax-v1?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api)，账号绑定：[MiniMax setup](https://useapi.net/docs/start-here/setup-minimax?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api)。
+| 生成内容 | 订阅 | 每月价格 |
+|---|---|---|
+| 视频和图片 | [Hailuo AI](https://hailuoai.video/subscribe) | 免费，Standard 10.50 美元，Pro 38 美元，Master 89 美元，Max 216 美元 |
+| 歌曲和语音 | [MiniMax Audio](https://www.minimax.io/audio/subscribe) | 免费，Starter 5 美元，Creator 15 美元，Standard 30 美元，Pro 99 美元 |
 
-useapi.net 是第三方 API，与 MiniMax 及海螺 AI 无关联。
+- **视频：** 海螺 3.0 Max（MiniMax H3 Max，5 到 15 秒，带声音）、海螺 3.0（MiniMax H3，最高 2K）、海螺 2.3 / 02 / 01，以及 Seedance 2.0 和 Veo 3.1。见 [POST /videos/create](https://useapi.net/docs/api-minimax-v1/post-minimax-videos-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api)。
+- **图片：** GPT Image 2.5 Sunburst 和 Flare、MiniMax H3 Image、Midjourney V7、Nano Banana Pro、Seedream 5.0 等。见 [POST /images/create](https://useapi.net/docs/api-minimax-v1/post-minimax-images-create?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api)。
+- **语音：** Speech 2.8，超过 600 种音色，[克隆声音](https://useapi.net/docs/api-minimax-v1/post-minimax-speech-clone-voice?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api)不消耗积分。
+- **歌曲：** Music 3.0 和 2.6。MiniMax 官方音乐 API 自 2026 年 8 月 20 日起不再向新用户开放，通过 useapi.net 仍可使用。
+- **价格对比（截至 2026 年 12 月）：** 海螺 3.0 768p 在 Hailuo AI Max 套餐上每秒 0.056 美元，MiniMax 官方[开发者平台](https://platform.minimax.io/docs/pricing/overview)为 0.08 美元。2K 在按年付费的 Max 套餐上每秒 0.082 美元，官方为 0.13 美元。Speech 2.8 HD 每 1,000 个字符在 MiniMax Audio Pro 套餐上为 0.033 美元，官方为 0.10 美元。useapi.net 订阅另收每月 15 美元。
+
+示例：[`video/`](./video)（批量生成视频，每条提示词可选模型，并分配到所有已绑定的账号）和 [`speech/`](./speech)（批量生成语音旁白）。运行命令见上方 [Quick start](#quick-start)。完整文档：[MiniMax API](https://useapi.net/docs/api-minimax-v1?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api)。账号绑定：[Setup MiniMax](https://useapi.net/docs/start-here/setup-minimax?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api)。
 
 海螺现在能用吗？查看[状态页面](https://useapi.net/status?api=minimax&utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api)。
 
 ## About useapi.net
 
-[useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) is a third-party REST API for AI services. The MiniMax API runs on your [Hailuo AI subscription](https://hailuoai.video/subscribe) and your [MiniMax Audio subscription](https://www.minimax.io/audio/subscribe), so you spend their credits at website rates instead of metered developer-API pricing. See the models and pricing on the [MiniMax API overview](https://useapi.net/docs/api-minimax-v1?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api).
+[useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) is a third-party REST API for AI services. The MiniMax API works with your own [Hailuo AI](https://hailuoai.video/subscribe) and [MiniMax Audio](https://www.minimax.io/audio/subscribe) subscriptions. The [MiniMax API page](https://useapi.net/docs/api-minimax-v1?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) has all calls, models and links.
 
 Is MiniMax working right now? See the [status page](https://useapi.net/status?api=minimax&utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api).
 
-Visit our [Discord Server](https://discord.gg/w28uK3cnmF) or [Telegram Channel](https://t.me/use_api) for any support questions and concerns.
-
-We regularly post guides and tutorials on the [YouTube Channel](https://www.youtube.com/@useapi-net).
+Ask questions on our [Discord Server](https://discord.gg/w28uK3cnmF) or [Telegram Channel](https://t.me/use_api). Guides and tutorials are on the [YouTube Channel](https://www.youtube.com/@useapi-net).
 
 ## License
 

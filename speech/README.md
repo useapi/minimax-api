@@ -58,7 +58,7 @@ Three kinds of markup go directly inside `text`, and they combine. Emotion tags 
 
 ## Cost
 
-Speech bills per character against the MiniMax Audio balance — 1 credit per character on an `hd` model, 0.6 on a `turbo` one. On MiniMax Audio Pro ($99 a month for 3,000,000 credits) that is $0.033 per 1,000 characters on `speech-2.8-hd`, against $0.10 on MiniMax's pay-as-you-go [developer platform](https://platform.minimax.io/docs/pricing/overview) (as of October 2026). [GET /speech/{audioId}](https://useapi.net/docs/api-minimax-v1/get-minimax-speech_audio_id?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) reports what was actually charged as `cost_credit`.
+Speech bills per character against the MiniMax Audio balance — 1 credit per character on an `hd` model, 0.6 on a `turbo` one. On MiniMax Audio Pro ($99 a month for 3,000,000 credits) that is $0.033 per 1,000 characters on `speech-2.8-hd`, against $0.10 on MiniMax's pay-as-you-go [developer platform](https://platform.minimax.io/docs/pricing/overview) (as of December 2026). [GET /speech/{audioId}](https://useapi.net/docs/api-minimax-v1/get-minimax-speech_audio_id?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) reports what was actually charged as `cost_credit`.
 
 ## Beyond this script
 
