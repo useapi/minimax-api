@@ -1,6 +1,6 @@
 # MiniMax via useapi.net
 
-This extension connects the hosted useapi.net MiniMax MCP server (`useapi-minimax`, 38 tools). The tools make video with Hailuo 3.0 and 3.0 Max, Veo 3.1 and Seedance 2.0, images, songs and speech, clone voices, use video templates and the MiniMax agent, on the user's own MiniMax (Hailuo AI and MiniMax Audio) accounts.
+This extension connects the hosted useapi.net MiniMax MCP server (`useapi-minimax`, 38 tools). The tools make video with Hailuo 3.0 and 3.0 Max and Veo 3.1, images, songs and speech, clone voices, use video templates and the MiniMax agent, on the user's own MiniMax (Hailuo AI and MiniMax Audio) accounts.
 
 - Endpoint: https://api.useapi.net/v1/minimax/mcp (Streamable HTTP), authorized with the user's useapi.net API token in `USEAPI_TOKEN`.
 - Before the tools work, the user needs a useapi.net API token (https://useapi.net/docs/start-here/setup-useapi) and an account connected at https://useapi.net/docs/start-here/setup-minimax.
