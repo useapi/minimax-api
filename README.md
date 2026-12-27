@@ -173,7 +173,7 @@ Through useapi.net, no. You use a useapi.net [API token](https://useapi.net/docs
 
 ### Is there a MiniMax MCP server?
 
-Yes, through useapi.net: a hosted [MiniMax MCP server](https://useapi.net/docs/api-minimax-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) with 38 tools for your Hailuo AI and MiniMax Audio plans, with nothing to install. MiniMax's own [MiniMax-MCP](https://github.com/MiniMax-AI/MiniMax-MCP) needs a developer API key and you run it yourself. It has no songs, covers, Veo 3.1 or Seedance 2.0 videos, templates or agent ([comparison](https://useapi.net/docs/api-minimax-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#useapinet-vs-minimaxs-own-mcp-server)).
+Yes, through useapi.net: a hosted [MiniMax MCP server](https://useapi.net/docs/api-minimax-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api) with 38 tools for your Hailuo AI and MiniMax Audio plans, with nothing to install. MiniMax's own [MiniMax-MCP](https://github.com/MiniMax-AI/MiniMax-MCP) needs a developer API key and you run it yourself. It has no songs, covers, Veo 3.1 videos, templates or agent ([comparison](https://useapi.net/docs/api-minimax-v1/mcp?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#useapinet-vs-minimaxs-own-mcp-server)).
 
 More answers: [MiniMax API questions](https://useapi.net/docs/api-minimax-v1?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#questions) and the [questions of the video tutorial](https://useapi.net/docs/articles/minimax-bash?utm_source=github.com&utm_medium=referral&utm_campaign=minimax-api#frequently-asked-questions).
 
